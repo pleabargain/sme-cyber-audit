@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SME Cyber Audit — See your network. Own your evidence.</title>
+  <meta name="description" content="A practical field guide for small and midsize businesses: run your own cybersecurity audit, build an on-premises detection stack, and keep your evidence close.">
+  <meta name="theme-color" content="#0B2B22">
+  <meta property="og:title" content="SME Cyber Audit — See your network. Own your evidence.">
+  <meta property="og:description" content="A practical field guide to self-hosted cybersecurity audits and on-premises detection for SMEs. Reviewed 28 December 2026.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-400-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="SME Cyber Audit — back to top">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect width="40" height="40" rx="11" fill="#D9FF66"/>
+          <path d="M10.5 27.5V13l9.5 7.5L29.5 13v14.5" fill="none" stroke="#0F241C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="10.5" cy="27.5" r="3.1" fill="#FF6A3D"/>
+          <circle cx="20" cy="20.5" r="3.1" fill="#0F241C"/>
+          <circle cx="29.5" cy="27.5" r="3.1" fill="#0F241C"/>
+        </svg>
+        <span class="brand-text">SME Cyber Audit<small>FIELD GUIDE / 2026</small></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#why">Why</a>
+        <a href="#audit">Audit</a>
+        <a href="#build">Build path</a>
+        <a href="#stack">Stack</a>
+        <a href="#operate">Operate</a>
+        <a href="#sources">Sources</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-cta" href="#audit">Run the audit <span aria-hidden="true">↓</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span class="nav-toggle-lines" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+      <a href="#why"><span>01</span>Why own it</a>
+      <a href="#audit"><span>02</span>Self-audit</a>
+      <a href="#build"><span>03</span>Build path</a>
+      <a href="#stack"><span>04</span>The stack</a>
+      <a href="#operate"><span>05</span>Operations</a>
+      <a href="#guardrails"><span>06</span>Guardrails</a>
+      <a href="#faq"><span>07</span>Straight answers</a>
+      <a href="#sources"><span>08</span>Sources</a>
+      <a class="mobile-cta" href="#audit">Run the 12-question audit <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span> SME field guide · Reviewed 28 Dec 2026</p>
+          <h1 id="hero-title">See your network.<br><em>Own</em> your evidence.</h1>
+          <p class="hero-sub">A practical field guide for small and midsize businesses that want to audit their own defenses and spot attacks on their network and tools — <strong>without handing over the keys.</strong></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#audit">Run the 2-minute audit <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#stack">Explore the on-prem stack <span aria-hidden="true">↓</span></a>
+          </div>
+          <ul class="hero-meta" aria-label="Guide highlights">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>12 questions, scored locally</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>17 tools, with the catches</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>No sign-up. No tracking.</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="console" role="group" aria-label="Illustrative diagram of an on-premises detection workflow, not live data">
+            <div class="console-top">
+              <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="console-title">on-prem / watch floor</span>
+              <span class="live-pill"><i aria-hidden="true"></i>Illustrative</span>
+            </div>
+            <div class="console-body">
+              <div class="console-heading">
+                <div>
+                  <span class="console-kicker">Signal path</span>
+                  <strong>From packet to decision.</strong>
+                </div>
+                <span class="console-badge">Self-hosted</span>
+              </div>
+
+              <div class="flow" aria-label="Three stages: see, collect, decide">
+                <div class="flow-node">
+                  <span class="flow-kicker">01 / See</span>
+                  <strong>Edge + hosts</strong>
+                  <small>Firewall, mirror port, agents</small>
+                </div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-node">
+                  <span class="flow-kicker">02 / Collect</span>
+                  <strong>Logs + flows</strong>
+                  <small>Normalized and stored locally</small>
+                </div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-node">
+                  <span class="flow-kicker">03 / Decide</span>
+                  <strong>Analyst</strong>
+                  <small>Triage, isolate, document</small>
+                </div>
+              </div>
+
+              <div class="demo-alert">
+                <div class="demo-alert-top">
+                  <span class="tag-review">Review</span>
+                  <strong>Possible beacon · FIN-LT-14</strong>
+                  <span class="demo-time">08:41</span>
+                </div>
+                <p>Rare external endpoint. Regular 60-second check-in.</p>
+                <div class="demo-steps" aria-label="Suggested response steps">
+                  <span><i>1</i>Confirm</span>
+                  <span><i>2</i>Isolate</span>
+                  <span><i>3</i>Collect</span>
+                  <span><i>4</i>Notify</span>
+                </div>
+              </div>
+
+              <div class="console-foot">
+                <span><i aria-hidden="true"></i>Logs / local</span>
+                <span><i aria-hidden="true"></i>Triage / human</span>
+                <span><i aria-hidden="true"></i>Playbook / written</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card float-a">
+            <span class="float-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            </span>
+            <div><strong>Your data stays put.</strong><small>You pick the servers and who sees alerts.</small></div>
+          </div>
+          <div class="float-card float-b" aria-hidden="true">
+            <span class="float-big">1</span>
+            <div><strong>analyst</strong><small>can run the lean stack</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap hero-standards" aria-label="Standards referenced">
+        <span>Built on</span>
+        <a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer">NIST CSF 2.0</a>
+        <i aria-hidden="true">·</i>
+        <a href="https://www.cisecurity.org/controls/v8-1" target="_blank" rel="noopener noreferrer">CIS Controls v8.1</a>
+        <i aria-hidden="true">·</i>
+        <a href="https://doi.org/10.6028/NIST.SP.1300" target="_blank" rel="noopener noreferrer">NIST SP 1300</a>
+        <i aria-hidden="true">·</i>
+        <a href="https://www.ncsc.gov.uk/cyberessentials/resources" target="_blank" rel="noopener noreferrer">Cyber Essentials v3.3</a>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">01 — The case</p>
+            <h2 class="section-title" id="why-title">Control is the point.<br><em>Maintenance is the price.</em></h2>
+          </div>
+          <p class="section-intro">Self-hosting is not a cheaper way to ignore security. It is a way to own the telemetry, tune detection to your business and keep evidence close when a customer, insurer or regulator asks.</p>
+        </div>
+
+        <div class="value-grid">
+          <article class="value-card">
+            <div class="value-top">
+              <span class="value-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/><path d="M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>
+              </span>
+              <span class="value-num">01</span>
+            </div>
+            <h3>Keep the evidence close</h3>
+            <p>Logs, scan results and alert history live on servers you choose. That helps with data residency, investigations and client due-diligence questions.</p>
+          </article>
+
+          <article class="value-card">
+            <div class="value-top">
+              <span class="value-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 12h3l2.5-6 4 12 3-8 2 2H21"/><circle cx="3" cy="12" r="1.2" class="fill"/><circle cx="21" cy="12" r="1.2" class="fill"/></svg>
+              </span>
+              <span class="value-num">02</span>
+            </div>
+            <h3>Tune to your normal</h3>
+            <p>Your network has its own rhythm. On-prem tools let you build detections around your assets, your traffic and your real risks — not someone else's average.</p>
+          </article>
+
+          <article class="value-card">
+            <div class="value-top">
+              <span class="value-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="m10 14 2 2 4-5"/></svg>
+              </span>
+              <span class="value-num">03</span>
+            </div>
+            <h3>Build a lasting capability</h3>
+            <p>Each control adds a repeatable record: who has access, what is exposed, what changed, what you tested and when.</p>
+          </article>
+        </div>
+
+        <div class="reality">
+          <div class="reality-copy">
+            <p class="reality-kicker">The honest trade-off</p>
+            <h3>Self-hosting is a trade, not a shortcut.</h3>
+            <p>You swap subscription fees for responsibility. In return you gain control of the evidence, detection tuned to your business and a capability that stays with your team.</p>
+            <p class="sweet-spot"><span>Sweet spot</span> 1–3 IT staff · a named security owner · a real reason to keep data close</p>
+          </div>
+          <div class="fit-grid">
+            <div class="fit-list fit-yes">
+              <h4>A good fit if you have…</h4>
+              <ul>
+                <li><span class="fit-mark" aria-hidden="true">✓</span>A named owner for cybersecurity, even if it is a shared role.</li>
+                <li><span class="fit-mark" aria-hidden="true">✓</span>Someone who can patch, back up and troubleshoot a Linux VM.</li>
+                <li><span class="fit-mark" aria-hidden="true">✓</span>Time each week to triage alerts and tune the noisy ones.</li>
+                <li><span class="fit-mark" aria-hidden="true">✓</span>A reason to keep logs and evidence on infrastructure you control.</li>
+              </ul>
+            </div>
+            <div class="fit-list fit-no">
+              <h4>Look elsewhere if you…</h4>
+              <ul>
+                <li><span class="fit-mark" aria-hidden="true">✕</span>Have no one to answer an alert on a Tuesday afternoon.</li>
+                <li><span class="fit-mark" aria-hidden="true">✕</span>Cannot spare time for patching, backups and upgrades.</li>
+                <li><span class="fit-mark" aria-hidden="true">✕</span>Expect a dashboard to provide security by itself.</li>
+                <li><span class="fit-mark" aria-hidden="true">✕</span>Need 24/7 response and have no partner or retainer for it.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIT -->
+    <section class="section section--soft" id="audit" aria-labelledby="audit-title">
+      <div class="wrap">
+        <div class="audit-layout">
+          <div class="audit-aside">
+            <p class="kicker">02 — The self-audit</p>
+            <h2 class="section-title" id="audit-title">Twelve questions.<br><em>One honest baseline.</em></h2>
+            <p class="aside-copy">Use the six functions of the NIST Cybersecurity Framework (CSF) 2.0 as your audit lens. Answer for your whole organization, not one department. No login, no upload — answers stay in this browser.</p>
+            <p class="aside-copy aside-copy--cis">Each question also lists the <strong>CIS Controls v8.1 IG1</strong> safeguards it covers. IG1 (Implementation Group 1) is the basic set of 56 safeguards that CIS says every organization should apply first. Answer once, then keep the same evidence for both frameworks.</p>
+            <ul class="audit-legend" aria-label="Scoring scale">
+              <li><span class="legend-pill">Yes</span><span>2 points — in place and repeatable</span></li>
+              <li><span class="legend-pill">Partly</span><span>1 point — informal or incomplete</span></li>
+              <li><span class="legend-pill">No</span><span>0 points — missing or unknown</span></li>
+            </ul>
+
+            <div class="score-card" id="score-card">
+              <div class="score-head">
+                <span>Readiness</span>
+                <span id="score-progress">0 of 12 answered</span>
+              </div>
+              <div class="score-number"><strong id="score-value">—</strong><span>/ 24</span></div>
+
+              <div class="mini-bars" aria-label="Score by function, out of 4 each">
+                <div class="mini-bar"><div class="mini-bar-track"><div class="mini-bar-fill" data-bar="govern"></div></div><div class="mini-bar-label"><span title="Govern">G</span><span data-bar-value="govern">–</span></div></div>
+                <div class="mini-bar"><div class="mini-bar-track"><div class="mini-bar-fill" data-bar="identify"></div></div><div class="mini-bar-label"><span title="Identify">I</span><span data-bar-value="identify">–</span></div></div>
+                <div class="mini-bar"><div class="mini-bar-track"><div class="mini-bar-fill" data-bar="protect"></div></div><div class="mini-bar-label"><span title="Protect">P</span><span data-bar-value="protect">–</span></div></div>
+                <div class="mini-bar"><div class="mini-bar-track"><div class="mini-bar-fill" data-bar="detect"></div></div><div class="mini-bar-label"><span title="Detect">D</span><span data-bar-value="detect">–</span></div></div>
+                <div class="mini-bar"><div class="mini-bar-track"><div class="mini-bar-fill" data-bar="respond"></div></div><div class="mini-bar-label"><span title="Respond">R</span><span data-bar-value="respond">–</span></div></div>
+                <div class="mini-bar"><div class="mini-bar-track"><div class="mini-bar-fill" data-bar="recover"></div></div><div class="mini-bar-label"><span title="Recover">R</span><span data-bar-value="recover">–</span></div></div>
+              </div>
+
+              <div class="score-status" aria-live="polite">
+                <span class="status-tag" id="status-tag">Not started</span>
+                <strong class="status-title" id="status-title">Answer what you know.</strong>
+                <p class="status-copy" id="status-copy">Skip anything you cannot confirm. A low score is a starting point, not a verdict.</p>
+                <div class="score-next" id="score-next"><strong>Next move</strong> Answer a few questions to see your first action.</div>
+              </div>
+              <div class="score-actions">
+                <button class="reset-btn" type="button" id="audit-reset">Reset answers</button>
+                <span class="score-privacy">Saved only in this browser</span>
+              </div>
+            </div>
+
+            <p class="paper-link"><a href="templates/self-audit-scorecard.md" download>Prefer paper? Download the 12-question scorecard <span aria-hidden="true">↓</span></a></p>
+          </div>
+
+          <div class="audit-main">
+            <form id="audit-form" aria-label="Cybersecurity self-audit: 12 questions">
+              <div id="audit-questions" class="audit-form">
+                <noscript>
+                  <div class="noscript-note">The interactive scorecard needs JavaScript. You can still <a href="templates/self-audit-scorecard.md" download>download the 12-question scorecard</a> and score it by hand.</div>
+                </noscript>
+              </div>
+            </form>
+            <details class="cis-key">
+              <summary>What do the CIS safeguard numbers mean?<span class="cis-key-plus" aria-hidden="true">+</span></summary>
+              <div class="cis-key-body">
+                <p>Each number is a CIS Controls v8.1 safeguard in IG1 (Implementation Group 1): the 56 basic safeguards that CIS says every organization should apply first. Some questions ask for more than IG1 requires. Where they do, only the closest IG1 safeguards are listed. Testing a restore (11.5), central log collection (8.9), central alerting (13.1) and a written incident response process (17.4) are IG2. Keep those actions; they are good practice. <a href="https://www.cisecurity.org/controls/cis-controls-navigator" target="_blank" rel="noopener noreferrer">Open the CIS Controls Navigator v8.1 ↗</a></p>
+                <ul class="cis-key-list">
+                  <li><span>1.1</span>Detailed Enterprise Asset Inventory</li>
+                  <li><span>2.1</span>Software Inventory</li>
+                  <li><span>3.1</span>Data Management Process</li>
+                  <li><span>3.2</span>Data Inventory</li>
+                  <li><span>4.1</span>Secure Configuration Process</li>
+                  <li><span>4.4</span>Firewall on Servers</li>
+                  <li><span>5.1</span>Inventory of Accounts</li>
+                  <li><span>5.4</span>Dedicated Administrator Accounts</li>
+                  <li><span>6.3</span>MFA for Externally-Exposed Applications</li>
+                  <li><span>6.4</span>MFA for Remote Network Access</li>
+                  <li><span>6.5</span>MFA for Administrative Access</li>
+                  <li><span>7.1</span>Vulnerability Management Process</li>
+                  <li><span>7.3</span>Automated Operating System Patch Management</li>
+                  <li><span>7.4</span>Automated Application Patch Management</li>
+                  <li><span>8.1</span>Audit Log Management Process</li>
+                  <li><span>8.2</span>Collect Audit Logs</li>
+                  <li><span>8.3</span>Adequate Audit Log Storage</li>
+                  <li><span>10.1</span>Deploy and Maintain Anti-Malware Software</li>
+                  <li><span>10.2</span>Automatic Anti-Malware Signature Updates</li>
+                  <li><span>11.1</span>Data Recovery Process</li>
+                  <li><span>11.2</span>Automated Backups</li>
+                  <li><span>11.3</span>Protect Recovery Data</li>
+                  <li><span>11.4</span>Isolated Instance of Recovery Data</li>
+                  <li><span>12.1</span>Network Infrastructure is Up-to-Date</li>
+                  <li><span>14.1</span>Security Awareness Program</li>
+                  <li><span>15.1</span>Inventory of Service Providers</li>
+                  <li><span>17.1</span>Designated Personnel for Incident Handling</li>
+                  <li><span>17.2</span>Contact Information for Reporting Incidents</li>
+                  <li><span>17.3</span>Enterprise Process for Reporting Incidents</li>
+                </ul>
+              </div>
+            </details>
+            <p class="audit-footnote">This is a self-assessment, not a certification. Map each answer to evidence and an owner before you spend on tools. For a UK certification, check <a href="https://www.ncsc.gov.uk/cyberessentials/resources" target="_blank" rel="noopener noreferrer">Cyber Essentials v3.3</a>. For a formal management system, see <a href="https://www.iso.org/standard/27001.html" target="_blank" rel="noopener noreferrer">ISO/IEC 27001:2022</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUILD PATH -->
+    <section class="section" id="build" aria-labelledby="build-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">03 — The build path</p>
+            <h2 class="section-title" id="build-title">Start small.<br><em>Earn the next layer.</em></h2>
+          </div>
+          <p class="section-intro">A 90-day path for a team with one to three IT staff. Each phase ends with evidence, not just an installed tool. If you cannot staff a phase, stop there and run it well.</p>
+        </div>
+
+        <div class="phase-grid">
+          <article class="phase-card">
+            <div class="phase-top">
+              <span class="phase-time">Weeks 1–4 · Signal</span>
+              <span class="phase-index" aria-hidden="true">01</span>
+            </div>
+            <h3>Make the invisible visible.</h3>
+            <p>Get the basics onto one screen: what you own, who runs it and what it is saying.</p>
+            <div class="stack-chips" aria-label="Tools for this phase">
+              <span class="chip">Wazuh</span>
+              <span class="chip">GLPI + Agent</span>
+              <span class="chip">Lynis</span>
+            </div>
+            <ul class="phase-list">
+              <li>Inventory endpoints, servers, network gear and internet-facing services.</li>
+              <li>Put agents on critical hosts first. Send their logs to one self-hosted platform.</li>
+              <li>Run a local hardening baseline on Linux servers.</li>
+              <li>Review alerts twice a week. Write down what you ignored and why.</li>
+            </ul>
+            <div class="phase-done">
+              <strong>Done when</strong>
+              Every critical server is reporting, and you have triaged the first ten alerts.
+            </div>
+            <div class="phase-footprint"><span>Footprint</span><span>1 VM · start from vendor sizing</span></div>
+          </article>
+
+          <article class="phase-card phase-card--featured">
+            <div class="phase-top">
+              <span class="phase-time">Weeks 5–8 · Watch</span>
+              <span class="phase-index" aria-hidden="true">02</span>
+            </div>
+            <h3>Watch the wire, not just the host.</h3>
+            <p>Add network evidence. Keep it in alert-only mode until someone trusts the rules.</p>
+            <div class="stack-chips" aria-label="Tools for this phase">
+              <span class="chip">Suricata</span>
+              <span class="chip">Zeek (optional)</span>
+              <span class="chip">Greenbone CE</span>
+            </div>
+            <ul class="phase-list">
+              <li>Feed a sensor from a mirror port, network TAP or gateway capture.</li>
+              <li>Start Suricata in alert-only mode. Tune noisy rules before any blocking.</li>
+              <li>Run an authorized vulnerability scan. Route findings to system owners.</li>
+              <li>Add Zeek if you need protocol logs and deeper investigations.</li>
+            </ul>
+            <div class="phase-done">
+              <strong>Done when</strong>
+              Network alerts land in the same queue as endpoint alerts, and one scan has been reviewed with owners.
+            </div>
+            <div class="phase-footprint"><span>Footprint</span><span>1 sensor host · 2 network ports · storage</span></div>
+          </article>
+
+          <article class="phase-card">
+            <div class="phase-top">
+              <span class="phase-time">Weeks 9–12 · Respond</span>
+              <span class="phase-index" aria-hidden="true">03</span>
+            </div>
+            <h3>Close the loop before you need it.</h3>
+            <p>Turn alerts into practiced action. A detection nobody acts on is just a log entry.</p>
+            <div class="stack-chips" aria-label="Tools for this phase">
+              <span class="chip">Velociraptor</span>
+              <span class="chip">Sigma</span>
+              <span class="chip">Shuffle (optional)</span>
+            </div>
+            <ul class="phase-list">
+              <li>Write one incident playbook: who decides, who isolates, who notifies.</li>
+              <li>Translate and test a small set of Sigma rules against safe activity.</li>
+              <li>Run a tabletop. Restore one critical system from an offline backup and time it.</li>
+              <li>Cut the noisiest alert and document the gap it leaves.</li>
+            </ul>
+            <div class="phase-done">
+              <strong>Done when</strong>
+              A test alert reaches a documented decision, and a restore has a timestamp.
+            </div>
+            <div class="phase-footprint"><span>Footprint</span><span>1 server · trained operator</span></div>
+          </article>
+        </div>
+
+        <div class="path-notes">
+          <div class="path-note">
+            <span class="path-note-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 3.5 7v5.5c0 4.7 3.3 7.6 8.5 9 5.2-1.4 8.5-4.3 8.5-9V7z"/><path d="M12 8v5"/><circle cx="12" cy="16.3" r=".8" class="fill"/></svg>
+            </span>
+            <p><strong>Prerequisite, not a phase.</strong> Identity, patching and backups come first. If MFA, patching or restore tests are missing, fix those before adding sensors.</p>
+          </div>
+          <div class="path-note">
+            <span class="path-note-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.2 10.8 16M15.8 7.2 13.2 16"/></svg>
+            </span>
+            <p><strong>One integrated route.</strong> Security Onion bundles network monitoring, logs and investigation. Its official standalone minimum is 4 cores, 24 GB RAM, 200 GB and 2 network ports — with 32 GB+ advised for even small traffic.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section class="section section--sage" id="stack" aria-labelledby="stack-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">04 — The on-prem stack</p>
+            <h2 class="section-title" id="stack-title">Tools that<br><em>earn their place.</em></h2>
+          </div>
+          <p class="section-intro">Seventeen self-hostable tools, grouped by the job they do. Filter by need. Every card names the catch, because a free license is not an operating model. Versions and dates were checked on 28 December 2026.</p>
+        </div>
+
+        <div class="stack-bar">
+          <div class="filters" role="group" aria-label="Filter tools by job">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All <span>17</span></button>
+            <button class="filter-btn" type="button" data-filter="audit" aria-pressed="false">Audit &amp; inventory <span>5</span></button>
+            <button class="filter-btn" type="button" data-filter="network" aria-pressed="false">Network <span>5</span></button>
+            <button class="filter-btn" type="button" data-filter="detect" aria-pressed="false">Detect &amp; log <span>5</span></button>
+            <button class="filter-btn" type="button" data-filter="respond" aria-pressed="false">Respond <span>2</span></button>
+          </div>
+          <p class="tool-count" id="tool-count" aria-live="polite">Showing 17 of 17 tools</p>
+        </div>
+
+        <div class="tool-grid" id="tool-grid">
+          <!-- AUDIT & INVENTORY -->
+          <article class="tool-card" data-category="audit">
+            <div class="tool-head">
+              <span class="tool-mark mark-audit" aria-hidden="true">GL</span>
+              <div><span class="tool-cat">Audit &amp; inventory</span><h3>GLPI + Agent</h3></div>
+            </div>
+            <p class="tool-role">Open-source IT asset and service management with an inventory agent.</p>
+            <dl class="tool-meta">
+              <div><dt>License</dt><dd>GPL-3.0 · free</dd></div>
+              <div><dt>Ops load</dt><dd><span class="load" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</dd></div>
+            </dl>
+            <p class="tool-best"><strong>Best for</strong> Teams that need one register of hardware, software and support tickets.</p>
+            <p class="tool-watch"><strong>Watch-out</strong> Inventory is a plugin with its own rollout. Pilot agent 1.22 before a fleet-wide push.</p>
+            <div class="tool-foot">
+              <span class="signal"><i aria-hidden="true"></i>Agent 1.22 · 21 Dec 2026</span>
+              <a class="tool-link" href="https://glpi-project.org/en/glpi-agent-1-22-release" target="_blank" rel="noopener noreferrer" aria-label="GLPI Agent 1.22 release notes (opens in a new tab)">Release ↗</a>
+            </div>
+          </article>
+
+          <article class="tool-card" data-category="audit">
+            <div class="tool-head">
+              <span class="tool-mark mark-audit" aria-hidden="true">GB</span>
+              <div><span class="tool-cat">Audit &amp; inventory</span><h3>Greenbone CE</h3></div>
+            </div>
+            <p class="tool-role">Self-hosted network vulnerability scanning with a community feed.</p>
+            <dl class="tool-meta">
+              <div><dt>License</dt><dd>Free CE · feed terms</dd></div>
+              <div><dt>Ops load</dt><dd><span class="load" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</dd></div>
+            </dl>
+            <p class="tool-best"><strong>Best for</strong> Scheduled, authorized scans of internal and public-facing assets.</p>
+            <p class="tool-watch"><strong>Watch-out</strong> The community feed trails paid coverage. Check whether it fits the risk decisions you need to make.</p>
+            <div class="tool-foot">
+              <span class="signal"><i aria-hidden="true"></i>Community docs · reviewed Dec 2026</span>
+              <a class="tool-link" href="https://greenbone.github.io/docs/latest/" target="_blank" rel="noopener noreferrer" aria-label="Greenbone Community Edition documentation (opens in a new tab)">Docs ↗</a>
+            </div>
+          </article>
+
+          <article class="tool-card" data-category="audit">
+            <div class="tool-head">
+              <span class="tool-mark mark-audit" aria-hidden="true">LY</span>
+              <div><span class="tool-cat">Audit &amp; inventory</span><h3>Lynis</h3></div>
+            </div>
+            <p class="tool-role">Host-level security audit and hardening suggestions for Linux, macOS and Unix.</p>
+            <dl class="tool-meta">
+              <div><dt>License</dt><dd>GPLv3 · paid extras</dd></div>
+              <div><dt>Ops load</dt><dd><span class="load" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Low</dd></div>
+            </dl>
+            <p class="tool-best"><strong>Best for</strong> A quick, local baseline on the Linux servers you already run.</p>
+            <p class="tool-watch"><strong>Watch-out</strong> Finds host hardening gaps. It is not an asset inventory or a certification.</p>
+            <div class="tool-foot">
+              <span class="signal"><i aria-hidden="true"></i>Community edition · active repo</span>
+              <a class="tool-link" href="https://github.com/CISOfy/lynis" target="_blank" rel="noopener noreferrer" aria-label="Lynis project on GitHub (opens in a new tab)">Project ↗</a>
+            </div>
+          </article>
+
+          <article class="tool-card" data-category="audit">
+            <div class="tool-head">
+              <span class="tool-mark mark-audit" aria-hidden="true">TR</span>
+              <div><span class="tool-cat">Audit &amp; inventory</span><h3>Trivy</h3></div>
+            </div>
+            <p class="tool-role">Scanner for container images, filesystems, repositories and infrastructure-as-code.</p>
+            <dl class="tool-meta">
+              <div><dt>License</dt><dd>Apache 2.0</dd></div>
+              <div><dt>Ops load</dt><dd><span class="load" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Low–Medium</dd></div>
+            </dl>
+            <p class="tool-best"><strong>Best for</strong> Teams shipping containers or infrastructure-as-code.</p>
+            <p class="tool-watch"><strong>Watch-out</strong> Not a network scanner. Keep its vulnerability database fresh and scan before deploy.</p>
+            <div class="tool-foot">
+              <span class="signal"><i aria-hidden="true"></i>Active project · current docs</span>
+              <a class="tool-link" href="https://trivy.dev/" target="_blank" rel="noopener noreferrer" aria-label="Trivy documentation (opens in a new tab)">Docs ↗</a>
+            </div>
+          </article>
+
+          <article class="tool-card" data-category="audit">
+            <div class="tool-head">
+              <span class="tool-mark mark-audit" aria-hidden="true">SC</span>
+              <div><span class="tool-cat">Audit &amp; inventory</span><h3>OpenSCAP</h3></div>
+            </div>
+            <p class="tool-role">Automated configuration and vulnerability checks against security benchmarks.</p>
+            <dl class="tool-meta">
+              <div><dt>License</dt><dd>LGPL-2.1 base</dd></div>
+              <div><dt>Ops load</dt><dd><span class="load" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>High</dd></div>
+            </dl>
+            <p class="tool-best"><strong>Best for</strong> Linux fleets with a clear hardening benchmark to follow.</p>
+            <p class="tool-watch"><strong>Watch-out</strong> Results are only as good as the benchmark and profile you choose.</p>
+            <div class="tool-foot">
+              <span class="signal"><i aria-hidden="true"></i>1.4.6 · 22 Oct 2026</span>
+              <a class="tool-link" href="https://github.com/OpenSCAP/openscap/releases/tag/1.4.6" target="_blank" rel="noopener noreferrer" aria-label="OpenSCAP 1.4.6 release notes (opens in a new tab)">Release ↗</a>
+            </div>
+          </article>
+
+          <!-- NETWORK -->
+          <article class="tool-card" data-category="network">
+            <div class="tool-head">
+              <span class="tool-mark mark-network" aria-hidden="true">SU</span>
+              <div><span class="tool-cat">Network</span><h3>Suricata</h3></div>
+            </div>
+            <p class="tool-role">High-performance intrusion detection and prevention (IDS/IPS) engine for your network.</p>
+            <dl class="tool-meta">
+              <div><dt>License</dt><dd>GPLv2</dd></div>
+              <div><dt>Ops load</dt><dd><span class="load" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>High</dd></div>
+            </dl>
+            <p class="tool-best"><strong>Best for</strong> A dedicated sensor on a mirror port, or inline prevention once rules are tuned.</p>
+            <p class="tool-watch"><strong>Watch-out</strong> Rules need tuning. Inline blocking can break business traffic; test in alert-only mode first.</p>
+            <div class="tool-foot">
+              <span class="signal"><i aria-hidden="true"></i>8.0.9 · 15 Dec 2026</span>
+              <a class="tool-link" href="https://docs.suricata.io/en/latest/what-is-suricata.html" target="_blank" rel="noopener noreferrer" aria-label="Suricata documentation (opens in a new tab)">Docs ↗</a>
+            </div>
+          </article>
+
+          <article class="tool-card" data-category="network">
+            <div class="tool-head">
+              <span class="tool-mark mark-network" aria-hidden="true">ZE</span>
+              <div><span class="tool-cat">Network</span><h3>Zeek</h3></div>
+            </div>
+            <p class="tool-role">Network analysis framework that turns traffic into protocol and transaction logs.</p>
+            <dl class="tool-meta">
+              <div><dt>License</dt><dd>BSD</dd></div>
+              <div><dt>Ops load</dt><dd><span class="load" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>High</dd></div>
+            </dl>
+            <p class="tool-best"><strong>Best for</strong> Investigations, asset discovery and richer network evidence.</p>
+            <p class="tool-watch"><strong>Watch-out</strong> Not a signature IDS by itself. Plan for traffic visibility, storage and analysis.</p>
+            <div class="tool-foot">
+              <span class="signal"><i aria-hidden="true"></i>9.0.2 LTS · 2 Dec 2026</span>
+              <a class="tool-link" href="https://docs.zeek.org/en/current/about/monitoring.html" target="_blank" rel="noopener noreferrer" aria-label="Zeek monitoring documentation (opens in a new tab)">Docs ↗</a>
+            </div>
+          </article>
+
+          <article class="tool-card" data-category="network">
+            <div class="tool-head">
+              <span class="tool-mark mark-network" aria-hidden="true">SO</span>
+              <div><span class="tool-cat">Network</span><h3>Security Onion</h3></div>
+            </div>
+            <p class="tool-role">Integrated network security monitoring, logs and investigation in one stack.</p>
+            <dl class="tool-meta">
+              <div><dt>License</dt><dd>Free use · mixed licenses</dd></div>
+              <div><dt>Ops load</dt><dd><span class="load" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>High</dd></div>
+            </dl>
+            <p class="tool-best"><strong>Best for</strong> A capable operator who wants one integrated network security monitoring platform.</p>
+            <p class="tool-watch"><strong>Watch-out</strong> Official standalone minimum is 4 cores, 24 GB RAM, 200 GB and 2 network ports. 32 GB+ is advised for even small traffic.</p>
+            <div class="tool-foot">
+              <span class="signal"><i aria-hidden="true"></i>3.x docs · reviewed Dec 2026</span>
+              <a class="tool-link" href="https://docs.securityonion.net/en/3/main/hardware" target="_blank" rel="noopener noreferrer" aria-label="Security Onion hardware requirements (opens in a new tab)">Requirements ↗</a>
+            </div>
+          </article>
+
+          <article class="tool-card" data-category="network">
+            <div class="tool-head">
+              <span class="tool-mark mark-network" aria-hidden="true">OP</span>
+              <div><span class="tool-cat">Network</span><h3>OPNsense</h3></div>
+            </div>
+            <p class="tool-role">Open-source firewall and router platform for your network edge.</p>
+            <dl class="tool-meta">
+              <div><dt>License</dt><dd>BSD-2-Clause</dd></div>
+              <div><dt>Ops load</dt><dd><span class="load" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</dd></div>
+            </dl>
+            <p class="tool-best"><strong>Best for</strong> SMEs that want firewall, VPN and traffic control on their own hardware.</p>
+            <p class="tool-watch"><strong>Watch-out</strong> It is internet-facing infrastructure. Patch it, back up the config and restrict admin access.</p>
+            <div class="tool-foot">
+              <span class="signal"><i aria-hidden="true"></i>26.7.11 · 8 Dec 2026</span>
+              <a class="tool-link" href="https://docs.opnsense.org/releases/CE_26.7.html" target="_blank" rel="noopener noreferrer" aria-label="OPNsense 26.7 release notes (opens in a new tab)">Release ↗</a>
+            </div>
+          </article>
+
+          <article class="tool-card" data-category="network">
+            <div class="tool-head">
+              <span class="tool-mark mark-network" aria-hidden="true">CS</span>
+              <div><span class="tool-cat">Network</span><h3>CrowdSec</h3></div>
+            </div>
+            <p class="tool-role">Log-based behavior detection with optional local remediation.</p>
+            <dl class="tool-meta">
+              <div><dt>License</dt><dd>MIT core</dd></div>
+              <div><dt>Ops load</dt><dd><span class="load" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</dd></div>
+            </dl>
+            <p class="tool-best"><strong>Best for</strong> Adding crowd-sourced IP reputation and quick bans to web or edge services.</p>
+            <p class="tool-watch"><strong>Watch-out</strong> Community blocklists share detection signals. Review the data-sharing model before you join.</p>
+            <div class="tool-foot">
+              <span class="signal"><i aria-hidden="true"></i>Security Engine · active docs</span>
+              <a class="tool-link" href="https://docs.crowdsec.net/u/getting_started/intro" target="_blank" rel="noopener noreferrer" aria-label="CrowdSec getting started documentation (opens in a new tab)">Docs ↗</a>
+            </div>
+          </article>
+
+          <!-- DETECT & LOG -->
+          <article class="tool-card" data-category="detect">
+            <div class="tool-head">
+              <span class="tool-mark mark-detect" aria-hidden="true">WA</span>
+              <div><span class="tool-cat">Detect &amp; log</span><h3>Wazuh</h3></div>
+            </div>
+            <p class="tool-role">Endpoint monitoring, log collection (SIEM) and extended detection and response (XDR) in one self-hosted platform.</p>
+            <dl class="tool-meta">
+              <div><dt>License</dt><dd>Open source mix · free</dd></div>
+              <div><dt>Ops load</dt><dd><span class="load" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>High</dd></div>
+            </dl>
+            <p class="tool-best"><strong>Best for</strong> A first SIEM/XDR covering endpoints, logs and file integrity.</p>
+            <p class="tool-watch"><strong>Watch-out</strong> 5.0.0 is a major architecture change with a new engine and schema. Evaluate migration; 4.x is still maintained.</p>
+            <div class="tool-foot">
+              <span class="signal"><i aria-hidden="true"></i>5.0.0 / 4.14.12 · Dec 2026</span>
+              <a class="tool-link" href="https://documentation.wazuh.com/current/release-notes" target="_blank" rel="noopener noreferrer" aria-label="Wazuh release notes (opens in a new tab)">Release notes ↗</a>
+            </div>
+          </article>
+
+          <article class="tool-card" data-category="detect">
+            <div class="tool-head">
+              <span class="tool-mark mark-detect" aria-hidden="true">OS</span>
+              <div><span class="tool-cat">Detect &amp; log</span><h3>OpenSearch</h3></div>
+            </div>
+            <p class="tool-role">Search and analytics platform with SIEM-style Security Analytics.</p>
+            <dl class="tool-meta">
+              <div><dt>License</dt><dd>Apache 2.0</dd></div>
+              <div><dt>Ops load</dt><dd><span class="load" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>High</dd></div>
+            </dl>
+            <p class="tool-best"><strong>Best for</strong> Storing and searching large log volumes with Sigma-derived detection rules.</p>
+            <p class="tool-watch"><strong>Watch-out</strong> It indexes logs. It does not collect them, tune detections or answer the alert.</p>
+            <div class="tool-foot">
+              <span class="signal"><i aria-hidden="true"></i>Security Analytics · current docs</span>
+              <a class="tool-link" href="https://docs.opensearch.org/latest/security-analytics/" target="_blank" rel="noopener noreferrer" aria-label="OpenSearch Security Analytics documentation (opens in a new tab)">Docs ↗</a>
+            </div>
+          </article>
+
+          <article class="tool-card" data-category="detect">
+            <div class="tool-head">
+              <span class="tool-mark mark-detect" aria-hidden="true">OQ</span>
+              <div><span class="tool-cat">Detect &amp; log</span><h3>osquery</h3></div>
+            </div>
+            <p class="tool-role">Database-style queries for endpoint telemetry and host state.</p>
+            <dl class="tool-meta">
+              <div><dt>License</dt><dd>Apache 2.0 / GPLv2</dd></div>
+              <div><dt>Ops load</dt><dd><span class="load" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>High</dd></div>
+            </dl>
+            <p class="tool-best"><strong>Best for</strong> Flexible host visibility when you already have a log pipeline.</p>
+            <p class="tool-watch"><strong>Watch-out</strong> Telemetry only. You still need fleet management, ingestion and detections.</p>
+            <div class="tool-foot">
+              <span class="signal"><i aria-hidden="true"></i>Active project · current docs</span>
+              <a class="tool-link" href="https://osquery.io/" target="_blank" rel="noopener noreferrer" aria-label="osquery project site (opens in a new tab)">Project ↗</a>
+            </div>
+          </article>
+
+          <article class="tool-card" data-category="detect">
+            <div class="tool-head">
+              <span class="tool-mark mark-detect" aria-hidden="true">SG</span>
+              <div><span class="tool-cat">Detect &amp; log</span><h3>Sigma</h3></div>
+            </div>
+            <p class="tool-role">Vendor-neutral format for describing detection rules.</p>
+            <dl class="tool-meta">
+              <div><dt>License</dt><dd>Open format · rule licenses vary</dd></div>
+              <div><dt>Ops load</dt><dd><span class="load" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</dd></div>
+            </dl>
+            <p class="tool-best"><strong>Best for</strong> Reusing community detection logic across SIEM backends.</p>
+            <p class="tool-watch"><strong>Watch-out</strong> Rules need translation and tuning for your backend and log schema.</p>
+            <div class="tool-foot">
+              <span class="signal"><i aria-hidden="true"></i>SigmaHQ · active repo</span>
+              <a class="tool-link" href="https://sigmahq.io/docs/guide/about.html" target="_blank" rel="noopener noreferrer" aria-label="Sigma documentation (opens in a new tab)">Docs ↗</a>
+            </div>
+          </article>
+
+          <article class="tool-card" data-category="detect">
+            <div class="tool-head">
+              <span class="tool-mark mark-detect" aria-hidden="true">MI</span>
+              <div><span class="tool-cat">Detect &amp; log</span><h3>MISP</h3></div>
+            </div>
+            <p class="tool-role">Threat-intelligence platform for collecting, correlating and sharing attack indicators.</p>
+            <dl class="tool-meta">
+              <div><dt>License</dt><dd>AGPLv3</dd></div>
+              <div><dt>Ops load</dt><dd><span class="load" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>High</dd></div>
+            </dl>
+            <p class="tool-best"><strong>Best for</strong> SMEs with trusted sector partners and a real intelligence workflow.</p>
+            <p class="tool-watch"><strong>Watch-out</strong> Meaningful setup and care. Without a sharing process, it is overhead.</p>
+            <div class="tool-foot">
+              <span class="signal"><i aria-hidden="true"></i>Current docs · reviewed Dec 2026</span>
+              <a class="tool-link" href="https://www.misp-project.org/download/" target="_blank" rel="noopener noreferrer" aria-label="MISP download and requirements (opens in a new tab)">Download ↗</a>
+            </div>
+          </article>
+
+          <!-- RESPOND -->
+          <article class="tool-card" data-category="respond">
+            <div class="tool-head">
+              <span class="tool-mark mark-respond" aria-hidden="true">VE</span>
+              <div><span class="tool-cat">Respond</span><h3>Velociraptor</h3></div>
+            </div>
+            <p class="tool-role">Endpoint monitoring, digital forensics and incident response at fleet scale.</p>
+            <dl class="tool-meta">
+              <div><dt>License</dt><dd>AGPLv3</dd></div>
+              <div><dt>Ops load</dt><dd><span class="load" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>High</dd></div>
+            </dl>
+            <p class="tool-best"><strong>Best for</strong> Trained operators who need remote triage and evidence collection.</p>
+            <p class="tool-watch"><strong>Watch-out</strong> Response actions are powerful. Use least privilege, test first and log every action.</p>
+            <div class="tool-foot">
+              <span class="signal"><i aria-hidden="true"></i>0.77.6 · 22 Dec 2026</span>
+              <a class="tool-link" href="https://docs.velociraptor.app/downloads/" target="_blank" rel="noopener noreferrer" aria-label="Velociraptor downloads and license (opens in a new tab)">Download ↗</a>
+            </div>
+          </article>
+
+          <article class="tool-card" data-category="respond">
+            <div class="tool-head">
+              <span class="tool-mark mark-respond" aria-hidden="true">SH</span>
+              <div><span class="tool-cat">Respond</span><h3>Shuffle</h3></div>
+            </div>
+            <p class="tool-role">Self-hosted security workflow automation for enriching alerts and running response steps.</p>
+            <dl class="tool-meta">
+              <div><dt>License</dt><dd>AGPLv3 backend · mixed apps</dd></div>
+              <div><dt>Ops load</dt><dd><span class="load" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>High</dd></div>
+            </dl>
+            <p class="tool-best"><strong>Best for</strong> Teams that already triage repeatable alerts and want to remove copy-paste work.</p>
+            <p class="tool-watch"><strong>Watch-out</strong> Verify current community terms. Never give workflows unrestricted credentials.</p>
+            <div class="tool-foot">
+              <span class="signal"><i aria-hidden="true"></i>Active repo · reviewed Dec 2026</span>
+              <a class="tool-link" href="https://github.com/Shuffle/Shuffle" target="_blank" rel="noopener noreferrer" aria-label="Shuffle project on GitHub (opens in a new tab)">Project ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="also-know">
+          <div>
+            <p class="kicker kicker--tight">Before you buy or build</p>
+            <h3>Also worth knowing.</h3>
+            <p>Four footnotes that prevent bad purchases and awkward license surprises.</p>
+          </div>
+          <div class="note-grid">
+            <div class="note">
+              <h4>YARA-X</h4>
+              <p>Rule-based file matching for hunting and forensics. YARA-X reached 1.0 in June 2025; the original YARA is in maintenance mode.</p>
+              <a href="https://github.com/VirusTotal/yara-x" target="_blank" rel="noopener noreferrer">Project ↗</a>
+            </div>
+            <div class="note">
+              <h4>Nessus Essentials</h4>
+              <p>Free, but capped at five IPs with delayed plugins. Tenable says it is not intended for commercial or production environments.</p>
+              <a href="https://www.tenable.com/products/nessus/nessus-essentials" target="_blank" rel="noopener noreferrer">Terms ↗</a>
+            </div>
+            <div class="note">
+              <h4>TheHive</h4>
+              <p>The Community Edition is limited to non-commercial use and two users. Check paid terms before you standardize on it.</p>
+              <a href="https://docs.strangebee.com/thehive/installation/licenses/about-licenses" target="_blank" rel="noopener noreferrer">License ↗</a>
+            </div>
+            <div class="note">
+              <h4>n8n</h4>
+              <p>Useful workflow glue, but the Community Edition uses a Sustainable Use License, not an open-source license approved by the Open Source Initiative.</p>
+              <a href="https://docs.n8n.io/n8n-community-license/community-license/license-faq/" target="_blank" rel="noopener noreferrer">License FAQ ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPERATE -->
+    <section class="section section--dark" id="operate" aria-labelledby="operate-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker kicker--lime">05 — The operating rhythm</p>
+            <h2 class="section-title" id="operate-title">A tool is not a team.<br><em>Build the habit.</em></h2>
+          </div>
+          <p class="section-intro">Detection only works when someone watches, tunes and practices. Here is a realistic rhythm for a 50–200 person organization with one IT generalist and one security lead. Adjust the hours; keep the cadence.</p>
+        </div>
+
+        <div class="rhythm-layout">
+          <div class="cost-block">
+            <h3 class="block-title">Budget for the whole system.</h3>
+            <div class="cost-list">
+              <div class="cost-item">
+                <span class="cost-num">01</span>
+                <div><h4>People are the biggest line.</h4><p>Triage, tuning, patching and practice take protected time. Name the hours in someone's role before you name the tools.</p></div>
+              </div>
+              <div class="cost-item">
+                <span class="cost-num">02</span>
+                <div><h4>Storage and backups grow.</h4><p>Logs, flow records and scan history add up. Set retention before the disk fills, and back up the security stack itself.</p></div>
+              </div>
+              <div class="cost-item">
+                <span class="cost-num">03</span>
+                <div><h4>Platform and feeds are choices.</h4><p>Servers, support, commercial threat feeds and an incident retainer are optional. Choose them against risk, not fashion.</p></div>
+              </div>
+              <div class="cost-item">
+                <span class="cost-num">04</span>
+                <div><h4>Response is not included.</h4><p>A dashboard records the problem. A retainer or trusted partner helps when the problem is beyond your team.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rhythm-card" role="group" aria-label="Suggested operating rhythm">
+            <div class="rhythm-row rhythm-row--head" aria-hidden="true">
+              <span>Cadence</span><span>Protected time</span><span>What happens</span>
+            </div>
+            <div class="rhythm-row">
+              <span class="rhythm-cadence">Daily</span>
+              <span class="rhythm-when">15 min</span>
+              <p class="rhythm-task"><strong>Triage and check the pulse.</strong><span>Review new high-severity alerts. Confirm critical log sources are alive.</span></p>
+            </div>
+            <div class="rhythm-row">
+              <span class="rhythm-cadence">Weekly</span>
+              <span class="rhythm-when">1–2 h</span>
+              <p class="rhythm-task"><strong>Patch and inspect.</strong><span>Update the platform and agents. Check disk, backups and sensor health. Review odd or blocked traffic.</span></p>
+            </div>
+            <div class="rhythm-row">
+              <span class="rhythm-cadence">Monthly</span>
+              <span class="rhythm-when">4–8 h</span>
+              <p class="rhythm-task"><strong>Review and reduce.</strong><span>Review admin access. Run the authorized scan. Fix the top findings. Retire the noisiest rule.</span></p>
+            </div>
+            <div class="rhythm-row">
+              <span class="rhythm-cadence">Quarterly</span>
+              <span class="rhythm-when">Half day</span>
+              <p class="rhythm-task"><strong>Prove it still works.</strong><span>Restore from backup. Run a tabletop. Test one detection end to end. Review suppliers and retention.</span></p>
+            </div>
+            <p class="rhythm-foot">Planning assumption: one IT generalist and one security lead for a 50–200 person organization. Halve the scope before you halve the discipline.</p>
+          </div>
+        </div>
+
+        <div class="measures">
+          <div class="measures-head">
+            <h3>Measure what matters.</h3>
+            <p>Pick a baseline, a target and an owner for each. Review monthly.</p>
+          </div>
+          <div class="measures-grid">
+            <div class="measure"><span>Coverage</span><strong>MFA coverage</strong><p>On email, remote access and admin accounts.</p></div>
+            <div class="measure"><span>Exposure</span><strong>Critical patch age</strong><p>Oldest known-exploited flaw on an internet-facing host.</p></div>
+            <div class="measure"><span>Visibility</span><strong>Log coverage</strong><p>Share of critical sources reporting on time.</p></div>
+            <div class="measure"><span>Recovery</span><strong>Restore proof</strong><p>Date of last successful test and time taken.</p></div>
+            <div class="measure"><span>Response</span><strong>Alert-to-decision</strong><p>Time from high-severity alert to a named owner's call.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUARDRAILS -->
+    <section class="section" id="guardrails" aria-labelledby="guardrails-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">06 — Guardrails</p>
+            <h2 class="section-title" id="guardrails-title">Scan safely.<br><em>Break nothing.</em></h2>
+          </div>
+          <p class="section-intro">Self-hosted tooling gives you sharp instruments. These six rules keep them useful, lawful and safe.</p>
+        </div>
+
+        <div class="guard-grid">
+          <article class="guard-card" data-num="01">
+            <span class="guard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="m9 14 2 2 4-5"/></svg></span>
+            <h3>Get it in writing.</h3>
+            <p>Name the scope, time window, source address, exclusions and emergency contact. A supplier's cloud is out of scope unless its owner agrees.</p>
+          </article>
+          <article class="guard-card" data-num="02">
+            <span class="guard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.7"/></svg></span>
+            <h3>Mind the traffic path.</h3>
+            <p>A sensor sees only what crosses its interface. Mirror the right segment or tap the edge. Encrypted traffic still needs endpoint telemetry.</p>
+          </article>
+          <article class="guard-card" data-num="03">
+            <span class="guard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg></span>
+            <h3>Keep the control plane private.</h3>
+            <p>Never expose dashboards, agent APIs or scanner consoles to the public internet. Use VPN or zero-trust access, MFA and separate admin accounts.</p>
+          </article>
+          <article class="guard-card" data-num="04">
+            <span class="guard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/><path d="m9.5 10.5 2 2 3.5-4"/></svg></span>
+            <h3>Back up the watcher.</h3>
+            <p>Keep an offline copy of configs, rules, cases and logs you must retain. Test restoring the security stack, not just the finance system.</p>
+          </article>
+          <article class="guard-card" data-num="05">
+            <span class="guard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.4 3 7.3 7.5 8.5 4.5-1.2 7.5-4.1 7.5-8.5V6z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg></span>
+            <h3>Collect less, protect more.</h3>
+            <p>Logs can hold personal data and secrets. Limit access, set retention by log type and redact what you do not need.</p>
+          </article>
+          <article class="guard-card" data-num="06">
+            <span class="guard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 5l2-2"/><path d="M20 20v-4h-4"/></svg></span>
+            <h3>Close the loop.</h3>
+            <p>A ticket queue is not a response plan. Write roles, contacts, isolation steps and decision rights. Practice when the network is down.</p>
+          </article>
+        </div>
+
+        <div class="template-banner">
+          <div class="template-copy">
+            <p class="kicker kicker--tight">Template · Markdown</p>
+            <h3>A one-page scan authorization note.</h3>
+            <p>Copy it, fill it in, get a signature. It covers scope, windows, exclusions, data handling and the emergency stop.</p>
+          </div>
+          <a class="btn btn-dark" href="templates/scan-authorization.md" download>Get the scope template <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--soft" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-layout">
+        <div>
+          <p class="kicker">07 — Straight answers</p>
+          <h2 class="section-title" id="faq-title">Straight talk.<br><em>Just the trade&#8209;offs.</em></h2>
+          <p class="aside-copy">The questions that decide whether this works in a small team.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Can a small IT team really run this?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer"><p>Yes, if you start narrow. Inventory, endpoint logging and a weekly triage habit come first. Add a network sensor only when someone has time to tune and answer its alerts. If nobody owns the queue, fix that before you deploy more tools.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What should we deploy first?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer"><p>Asset inventory, MFA, patching and tested backups. Then a log platform such as Wazuh on your most critical hosts. A network sensor such as Suricata comes next, once you can watch it.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Does open-source tooling make us compliant?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer"><p>No. Frameworks such as NIST CSF 2.0, CIS Controls and ISO/IEC 27001 define outcomes and governance. Tools produce evidence. Self-hosting changes where data lives; it does not remove your obligations.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Is on-premises always cheaper?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer"><p>Not always. Licenses can be free, but servers, storage, training and staff time are real costs. Compare a five-year total cost of ownership with a managed service. Self-hosting wins when control, evidence and on-site visibility matter more than outsourcing the work.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What about laptops that leave the office?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer"><p>A network sensor at the office cannot see traffic on a laptop at a customer site. Keep endpoint agents on every laptop, require VPN or zero-trust access for internal tools, and send identity and endpoint logs to the same platform.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How long should we keep logs?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer"><p>Long enough for an investigation, your contracts and the law — no longer than needed. Check legal and sector duties first, then set retention by log type. Avoid collecting passwords, secrets or unnecessary personal data.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">08 — Sources &amp; review</p>
+            <h2 class="section-title" id="sources-title">Check the <em>receipts.</em></h2>
+          </div>
+          <p class="section-intro">Versions move quickly. These primary sources sit behind the guide; recheck release, license and requirements pages before you deploy. <strong>Review date: 28 December 2026.</strong></p>
+        </div>
+
+        <div class="sources-grid">
+          <div class="source-group">
+            <h3><span>Frameworks &amp; audits</span><span>01</span></h3>
+            <a class="source-link" href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer"><span><strong>NIST Cybersecurity Framework 2.0</strong><small>NIST · CSWP 29 · February 2024</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://doi.org/10.6028/NIST.SP.1300" target="_blank" rel="noopener noreferrer"><span><strong>Small Business Quick-Start Guide</strong><small>NIST · SP 1300 · February 2024</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://www.cisecurity.org/controls/v8-1" target="_blank" rel="noopener noreferrer"><span><strong>CIS Critical Security Controls v8.1</strong><small>CIS · aligned to CSF 2.0</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://www.cisecurity.org/controls/implementation-groups/ig1" target="_blank" rel="noopener noreferrer"><span><strong>Implementation Group 1 (IG1)</strong><small>CIS · essential cyber hygiene</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://www.iso.org/standard/27001.html" target="_blank" rel="noopener noreferrer"><span><strong>ISO/IEC 27001:2022</strong><small>ISO · information security management</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://www.ncsc.gov.uk/cyberessentials/resources" target="_blank" rel="noopener noreferrer"><span><strong>Cyber Essentials requirements v3.3</strong><small>NCSC · effective 27 April 2026</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business" target="_blank" rel="noopener noreferrer"><span><strong>Secure Your Business</strong><small>CISA · small and medium business guidance</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://www.cisa.gov/cybersecurity-performance-goals-2-0-cpg-2-0" target="_blank" rel="noopener noreferrer"><span><strong>Cybersecurity Performance Goals 2.0</strong><small>CISA · CPG 2.0</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="source-group">
+            <h3><span>Tools &amp; release notes</span><span>02</span></h3>
+            <a class="source-link" href="https://documentation.wazuh.com/current/release-notes" target="_blank" rel="noopener noreferrer"><span><strong>Wazuh release notes</strong><small>5.0.0 on 15 Dec 2026 · 4.14.12 on 21 Dec 2026</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://docs.suricata.io/en/latest/what-is-suricata.html" target="_blank" rel="noopener noreferrer"><span><strong>Suricata documentation</strong><small>OISF · stable 8.0.9, 15 Dec 2026</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://docs.zeek.org/en/current/about/monitoring.html" target="_blank" rel="noopener noreferrer"><span><strong>Zeek monitoring model</strong><small>Zeek · 9.0.2 LTS, 2 Dec 2026</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://docs.securityonion.net/en/3/main/hardware" target="_blank" rel="noopener noreferrer"><span><strong>Security Onion hardware requirements</strong><small>Security Onion 3 docs · standalone minimums</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://docs.opensearch.org/latest/security-analytics/" target="_blank" rel="noopener noreferrer"><span><strong>OpenSearch Security Analytics</strong><small>OpenSearch · current documentation</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://glpi-project.org/en/glpi-agent-1-22-release" target="_blank" rel="noopener noreferrer"><span><strong>GLPI Agent 1.22</strong><small>GLPI · 21 December 2026</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://docs.velociraptor.app/downloads/" target="_blank" rel="noopener noreferrer"><span><strong>Velociraptor 0.77.6 downloads</strong><small>Velocidex · AGPLv3 · December 2026</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://docs.opnsense.org/releases/CE_26.7.html" target="_blank" rel="noopener noreferrer"><span><strong>OPNsense 26.7 release notes</strong><small>OPNsense · 26.7.11 on 8 December 2026</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="source-group">
+            <h3><span>Operating &amp; response</span><span>03</span></h3>
+            <a class="source-link" href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" target="_blank" rel="noopener noreferrer"><span><strong>Incident Response Recommendations</strong><small>NIST · SP 800-61 Rev. 3 · April 2025</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://www.cyber.gov.au/publication/implementing-siem-and-soar-platforms-practitioner-guidance" target="_blank" rel="noopener noreferrer"><span><strong>Implementing SIEM and SOAR platforms</strong><small>ACSC et al. · monitoring and security automation guidance · 2025</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://www.cisa.gov/back-business-data" target="_blank" rel="noopener noreferrer"><span><strong>Back Up Business Data</strong><small>CISA · backup guidance for small business</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer"><span><strong>Known Exploited Vulnerabilities Catalog</strong><small>CISA · KEV catalog</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://www.ncsc.gov.uk/guidance/vulnerability-scanning-tools-and-services" target="_blank" rel="noopener noreferrer"><span><strong>Vulnerability scanning tools and services</strong><small>NCSC · guidance</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://www.ncsc.gov.uk/guidance/external-attack-surface-management-buyers-guide" target="_blank" rel="noopener noreferrer"><span><strong>External attack surface management</strong><small>NCSC · buyer's guide · 2025</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages" target="_blank" rel="noopener noreferrer"><span><strong>Tabletop Exercise Packages</strong><small>CISA · free scenarios and discussion guides</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer"><span><strong>Logging Cheat Sheet</strong><small>OWASP · what to log and how to protect it</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+            <a class="source-link" href="https://csrc.nist.gov/pubs/sp/800/55/v1/final" target="_blank" rel="noopener noreferrer"><span><strong>Security and Privacy Measurement</strong><small>NIST · SP 800-55 Vol. 1</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <p class="sources-note">Tool cards link to each project's own documentation. Release dates and versions are a point-in-time snapshot from 28 December 2026. License terms can differ by component, feed or edition — read the terms for the version you deploy.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect width="40" height="40" rx="11" fill="#D9FF66"/>
+            <path d="M10.5 27.5V13l9.5 7.5L29.5 13v14.5" fill="none" stroke="#0F241C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10.5" cy="27.5" r="3.1" fill="#FF6A3D"/>
+            <circle cx="20" cy="20.5" r="3.1" fill="#0F241C"/>
+            <circle cx="29.5" cy="27.5" r="3.1" fill="#0F241C"/>
+          </svg>
+          <span class="brand-text">SME Cyber Audit<small>FIELD GUIDE / 2026</small></span>
+        </div>
+        <p class="footer-big">See your network.<br><em>Own</em> your evidence.</p>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="#why">Why</a>
+          <a href="#audit">Audit</a>
+          <a href="#build">Build path</a>
+          <a href="#stack">Stack</a>
+          <a href="#operate">Operate</a>
+          <a href="#guardrails">Guardrails</a>
+          <a href="#faq">FAQ</a>
+          <a href="#sources">Sources</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>An open field guide for smaller businesses. Reviewed 28 December 2026. Educational information only — not legal, compliance or incident-response advice. No sponsorships. Verify every license and version before deployment.</p>
+        <p class="footer-meta">© 2026 SME Cyber Audit <span aria-hidden="true">·</span> <a href="https://github.com/pleabargain/sme-cyber-audit" id="repo-link" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
