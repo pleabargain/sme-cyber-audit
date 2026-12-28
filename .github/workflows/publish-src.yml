@@ -1,0 +1,31 @@
+name: Publish site source from payload
+
+on:
+  push:
+    paths:
+      - .github/workflows/publish-src.yml
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Expand and verify site source
+        run: |
+          set -euo pipefail
+          cat payload-a.txt payload-b.txt payload-c.txt | base64 -d | xz -dc | tar -xf -
+          echo "434e882ba4bed65368382e47220cf5fb20459874a1e59c00a4756089807e9d72  index.html" | sha256sum -c -
+          echo "7f1fb6b01b3aef14d55ee33d480238f0ffa286c2e34a520b9cb7e7414cc4aad6  assets/css/styles.css" | sha256sum -c -
+      - name: Commit site source and remove payload
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html assets/css/styles.css
+          git rm -q payload-a.txt payload-b.txt payload-c.txt .github/workflows/publish-src.yml
+          git commit -m "Add index.html and styles.css; remove one-time publish payload"
+          git push origin HEAD:main
