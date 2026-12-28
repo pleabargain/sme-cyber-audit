@@ -1,0 +1,11 @@
+# Local tooling, review captures and OS noise
+.review/
+.DS_Store
+Thumbs.db
+node_modules/
+.venv/
+__pycache__/
+*.log
+
+# Font files are fetched and checksum-verified by .github/workflows/pages.yml
+assets/fonts/*.woff2
